@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>باك في جيب | كامل دروس البكالوريا لكل المواد في كل الشعب</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #0d9488;
+      --accent-2: #2563eb;
+      --gold: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-2: #2563eb;
+      --gold: #d97706;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #0f172a 58%, #1d4ed8);
+      color: #fff;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 16px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 62px; height: 62px; border-radius: 16px; background: #0f172a; }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.blue { background: var(--accent-2); color: #fff; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    .stat-card, .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: #2dd4bf; }
+    .streams { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .stream-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .stream-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .progress-track { width: 100%; height: 10px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s ease; }
+    .subject-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .subject-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lesson-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: var(--card-2);
+      flex-wrap: wrap;
+    }
+    .lesson-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+    .summary-box {
+      display: none;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(13, 148, 136, 0.1);
+      border: 1px dashed var(--accent);
+      font-size: 14px;
+    }
+    .summary-box.open { display: block; }
+    textarea, input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .calc-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .timer-display { font-size: 32px; font-weight: 900; text-align: center; color: var(--gold); margin: 8px 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="icon.svg" alt="باك في جيب" />
+          <div>
+            <span class="badge">تطبيق: باك في جيب • إعداد ISSA &amp; YOYO</span>
+            <h1 style="margin:4px 0 0;font-size:23px;">باك في جيب — كامل دروس البكالوريا لكل المواد في كل الشعب</h1>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn secondary" onclick="toggleTheme()">الوضع الليلي / النهاري</button>
+          <button class="btn blue" onclick="exportBackup()">نسخة احتياطية</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-card">
+          <div class="muted">العد التنازلي لبكالوريا جوان 2027</div>
+          <div class="stat-num" id="countdown">-- يوم</div>
+        </div>
+        <div class="stat-card">
+          <div class="muted">نسبة إنجاز الشعبة الحالية</div>
+          <div class="stat-num" id="overallPercent">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="muted">عدد الدروس المعروضة في الشعبة</div>
+          <div class="stat-num" style="color:#fde68a;" id="lessonsCount">0 درس</div>
+          <div class="muted">تطبيق باك في جيب • إعداد ISSA &amp; YOYO</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <strong>اختر الشعبة الدراسية (6 شعب):</strong>
+        <input id="searchInput" type="text" placeholder="ابحث عن مادة، درس، أو ملخص..." oninput="renderApp()" style="max-width:320px;" />
+      </div>
+      <div class="streams" id="streamsContainer"></div>
+    </div>
+
+    <div id="subjectsContainer"></div>
+
+    <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+      <div class="panel">
+        <h3 style="margin-top:0;">حاسبة معدل البكالوريا للشعبة المختارة</h3>
+        <div id="calcContainer"></div>
+        <button class="btn" onclick="calculateBacAverage()" style="width:100%;margin-top:8px;">احسب المعدل التقديري</button>
+        <div id="calcResult" style="margin-top:10px;font-weight:800;font-size:16px;color:#2dd4bf;"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0;">مؤقت بومودورو (Pomodoro) للمراجعة</h3>
+        <div class="timer-display" id="timerText">25:00</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn" onclick="startTimer()">ابدأ</button>
+          <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+          <button class="btn secondary" onclick="resetTimer()">إعادة ضبط</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+        <h4 style="margin:0 0 8px;">مهام اليوم</h4>
+        <div style="display:flex;gap:8px;">
+          <input id="taskInput" type="text" placeholder="أضف مهمة مراجعة..." />
+          <button class="btn blue" onclick="addTask()">إضافة</button>
+        </div>
+        <ul id="taskList" style="padding-right:18px;margin-top:10px;"></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    تطبيق <strong>باك في جيب</strong> — إعداد وتطوير <strong>ISSA &amp; YOYO</strong> | محفوظ تلقائياً على جهازك
+  </footer>
+
+  <script>
+    const ARABIC_SUBJECT = {
+      name: "اللغة العربية وآدابها", coef: 3,
+      lessons: [
+        { id: "ar_nather_ilmi", title: "النثر العلمي المتأدب (ابن خلدون)", summary: "خصائص الأسلوب العلمي المتأدب: الدقة والموضوعية، وضوح المصطلحات، والبعد عن التكلف مع حسن الصياغة." },
+        { id: "ar_chiir_taalimi", title: "الشعر التعليمي والاجتماعي (البوصيري / معروف الرصافي)", summary: "نظم المعارف العلمية أو إصلاح الظواهر الاجتماعية بلغة تقريرية واضحة ومباشرة." },
+        { id: "ar_mahjar", title: "شعر المهجر (إيليا أبو ماضي، جبران، ميخائيل نعيمة)", summary: "النزعة الإنسانية والتأملية، الدعوة إلى التفاؤل والمحبة، وتجديد الصور واللغة." },
+        { id: "ar_manfa", title: "شعر المنفى والحنين إلى الوطن (محمود سامي البارودي، الأمير عبد القادر)", summary: "الشوق للوطن، الاعتزاز بالهوية، استلهام التراث الشعري، والصدق العاطفي." },
+        { id: "ar_iltizam", title: "شعر الالتزام السياسي والوطني والتحرري (مفدي زكريا، محمود درويش)", summary: "تسخير القصيدة لخدمة القضايا الوطنية والتحررية، النزعة الوطنية والقومية، والرموز النضالية." },
+        { id: "ar_ramz", title: "الشعر الحر والرمز والأسطورة (نازك الملائكة، بدر شاكر السياب، أمل دنقل)", summary: "الاعتماد على نظام التفعيلة والسطر الشعري، توظيف الرمز والأسطورة، وتجديد الإيقاع." },
+        { id: "ar_balagha", title: "البلاغة والعروض والبناء اللغوي", summary: "الصور البيانية (التشبيه، الاستعارة، الكناية)، المحسنات البديعية، الجمل التي لها محل والتي لا محل لها من الإعراب." }
+      ]
+    };
+
+    const PHILOSOPHY_COMMON = {
+      name: "الفلسفة", coef: 2,
+      lessons: [
+        { id: "ph_method", title: "منهجية المقال الفلسفي: الجدلي، الاستقصاء بالوضع، والمقارنة", summary: "ضبط خطوات المقدمة (التمهيد، ضبط المشكلة، صياغة السؤال)، التحليل (الموقف الأول وحججه، نقده، الموقف الثاني وحججه، نقده، التركيب)، والخاتمة." },
+        { id: "ph_prob_iq", title: "المشكلة والإشكالية والمنطق الصوري والمنطق الرمزي", summary: "الفرق بين المشكلة والإشكالية، خصائص المنطق الصوري وقوانين الفكر، ومزايا المنطق الرمزي." },
+        { id: "ph_math_sci", title: "العلوم والرياضيات والبيولوجيا والحقيقة", summary: "أصل المفاهيم الرياضية (العقل أم التجربة)، خطوات المنهج التجريبي في المادة الجامدة والبيولوجيا، ومعايير الحقيقة." }
+      ]
+    };
+
+    const HIST_GEO_COMMON = {
+      name: "التاريخ والجغرافيا", coef: 2,
+      lessons: [
+        { id: "hg_coldwar", title: "التاريخ — تطور العلاقات الدولية في ظل الثنائية القطبية (الحرب الباردة)", summary: "تشكّل العالم بعد 1945، مشاريع الهيمنة ومظاهر الصراع (أزمة كوبا، برلين، كوريا)، وبروز سياسة الانفراج الدولي والتعايش السلمي." },
+        { id: "hg_rev_dz", title: "التاريخ — الثورة التحريرية الجزائرية (1954–1962) واستعادة السيادة", summary: "التحضير للثورة، هجمات 20 أوت 1955، مؤتمر الصومام، تدويل القضية الجزائرية، ومفاوضات إيفيان والاستقلال." },
+        { id: "hg_dev_eco", title: "الجغرافيا — التنمية الاقتصادية والاجتماعية والمبادلات الدولية", summary: "مؤشرات التنمية، معيقاتها، استراتيجيات التنمية في الجزائر ودول الجنوب، وأسواق الطاقة والمبادلات التجارية." }
+      ]
+    };
+
+    const FOREIGN_LANG_COMMON = {
+      name: "اللغة الفرنسية واللغة الإنجليزية", coef: 2,
+      lessons: [
+        { id: "fl_fr_1", title: "الفرنسية — Textes argumentatifs et appel argumentatif", summary: "Repérage de la thèse et des arguments, connecteurs logiques, nominalisation, et rédaction d'un appel." },
+        { id: "fl_en_1", title: "الإنجليزية — Ethics, Civilization & Astronomy", summary: "Reading comprehension, present/past/future tenses, passive voice, conditionals, and structured essay writing." }
+      ]
+    };
+
+    const ISLAMIC_SCI_COMMON = {
+      name: "العلوم الإسلامية", coef: 2,
+      lessons: [
+        { id: "isl_aqida", title: "العقيدة الإسلامية ووسائل تثبيتها وآثارها", summary: "مفهوم العقيدة، وسائل القرآن في تثبيت العقيدة (مناقشة الانحرافات، التذكير بقدرة الله)، وأثرها على الفرد والمجتمع." },
+        { id: "isl_sources", title: "مصادر التشريع الإسلامي والأحكام الشرعية", summary: "القرآن، السنة، الإجماع، والقياس، مع أنواع الحكم التكليفي والوضعي." },
+        { id: "isl_ethics", title: "القيم في القرآن، العمل والإنتاج، والمعاملات المالية المشروعة", summary: "القيم الفردية والاجتماعية والسياسية، قيمة العمل، والربا وأنواع البيوع المشروعة." }
+      ]
+    };
+
+    const STREAMS = {
+      "علوم تجريبية": {
+        subjects: [
+          {
+            name: "علوم الطبيعة والحياة", coef: 6,
+            lessons: [
+              { id: "se_bio_prot", title: "المجال 1 — التخصص الوظيفي للبروتينات (تركيب، بنية، إنزيمات، مناعة)", summary: "الاستنساخ والترجمة، البنية الفراغية وعلاقة البنية بالوظيفة، النشاط الإنزيمي، والدفاع عن الذات والمنظومة المناعية." },
+              { id: "se_bio_ener", title: "المجال 2 — التحولات الطاقوية (التركيب الضوئي والتنفس والتخمر)", summary: "المرحلة الكيموضوئية والكيموحيوية في التركيب الضوئي، والتنفس الخلوي والتخمر لإنتاج الطاقة ATP." },
+              { id: "se_bio_neuro", title: "المجال 3 — التنسيق العصبي والهرموني والجيولوجيا", summary: "النقل المشبكي وتأثير المخدرات، التنظيم الهرموني للتحاقن السكري والهرمونات الجنسية، والظواهر الجيولوجية." }
+            ]
+          },
+          {
+            name: "العلوم الفيزيائية", coef: 5,
+            lessons: [
+              { id: "se_phy_kin_nuc", title: "المتابعة الزمنية لتحول كيميائي والتحولات النووية", summary: "سرعة التفاعل، زمن نصف التفاعل، التناقص الإشعاعي، الطاقة النووية، والانشطار والاندماج." },
+              { id: "se_phy_elec_mech", title: "الظواهر الكهربائية (RC و RL) والميكانيك (الأقمار، السقوط، القذيفة)", summary: "شحن وتفريغ مكثفة، تأسيس وانقطاع التيار في وشيعة، قوانين نيوتن، حركة الكواكب والأقمار، وحركة القذيفة." },
+              { id: "se_phy_chem_osc", title: "التوازن الكيميائي، الأحماض والأسس، والاهتزازات الميكانيكية", summary: "حالة التوازن، ثابت الحموضة Ka، المعايرة، والنواس المرن ودراسة الطاقة." }
+            ]
+          },
+          {
+            name: "الرياضيات", coef: 5,
+            lessons: [
+              { id: "se_math_func", title: "الدوال العددية، الأسية، اللوغاريتمية، والدوال الأصلية والتكامل", summary: "النهايات، الاشتقاق، دراسة الفروع اللانهائية، الدالة exp و ln، وحساب المساحات بالتكامل." },
+              { id: "se_math_seq_prob", title: "المتتاليات العددية، الأعداد المركبة، والاحتمالات", summary: "المتتاليات الحسابية والهندسية والاستدلال بالتراجع، الشكل الجبري والمثلثي والأسي، والاحتمالات الشرطية." }
+            ]
+          },
+          ARABIC_SUBJECT,
+          PHILOSOPHY_COMMON,
+          HIST_GEO_COMMON,
+          FOREIGN_LANG_COMMON,
+          ISLAMIC_SCI_COMMON
+        ]
+      },
+      "رياضيات": {
+        subjects: [
+          {
+            name: "الرياضيات", coef: 7,
+            lessons: [
+              { id: "m_arith_comp", title: "الحساب في Z، الموافقات، مبرهنة بيزو وغوص، والأعداد المركبة", summary: "القسمة الإقليدية، الموافقات، المعادلات في Z، والتحويلات النقطية والأعداد المركبة." },
+              { id: "m_func_int", title: "الدوال العددية، الأسية، اللوغاريتمية، والتكامل وحساب الحجوم", summary: "دراسة الدوال، المتتاليات، التكامل بالتجزئة، وحساب المساحات والحجوم الدورانية." },
+              { id: "m_geom_space", title: "الهندسة في الفضاء، الجداء السلمي، والاحتمالات", summary: "المستقيمات والمستويات في الفضاء، المسافة، المرجح، والاحتمالات الشرطية والقوانين." }
+            ]
+          },
+          {
+            name: "العلوم الفيزيائية", coef: 6,
+            lessons: [
+              { id: "m_phy_full", title: "المتابعة الزمنية، النووي، الكهرباء (RC/RL/RLC)، والميكانيك والاهتزازات", summary: "حل المعادلات التفاضلية، التحريض الكهرومغناطيسي، الرنين الكهربائي، والميكانيك." }
+            ]
+          },
+          ARABIC_SUBJECT,
+          PHILOSOPHY_COMMON,
+          HIST_GEO_COMMON,
+          FOREIGN_LANG_COMMON,
+          ISLAMIC_SCI_COMMON
+        ]
+      },
+      "تقني رياضي": {
+        subjects: [
+          {
+            name: "الهندسة (مدنية / ميكانيكية / كهربائية / طرائق)", coef: 7,
+            lessons: [
+              { id: "tm_spec_1", title: "الوحدات الأساسية والأنظمة في التخصص الهندسي", summary: "دراسة المنشآت والمقاومة في المدنية، أو نقل الحركة في الميكانيك، أو المنطق والتغذية في الكهرباء، أو التفاعلات والصناعات في الطرائق." },
+              { id: "tm_spec_2", title: "التحكم، الأمان، الحسابات التكنولوجية، والمردودية", summary: "تحليل المخططات، تطبيق القوانين الهندسية، وحساب المردودية والأمان في المشاريع." }
+            ]
+          },
+          {
+            name: "الرياضيات", coef: 6,
+            lessons: [
+              { id: "tm_math_all", title: "الدوال، المتتاليات، الأعداد المركبة، التكامل، والاحتمالات", summary: "دراسة الدوال العددية والأسية واللوغاريتمية، المتتاليات، الأعداد المركبة، والتكامل." }
+            ]
+          },
+          {
+            name: "العلوم الفيزيائية", coef: 6,
+            lessons: [
+              { id: "tm_phy_all", title: "المتابعة الزمنية، الكهرباء، الميكانيك، والكيمياء", summary: "الظواهر الكهربائية، قوانين نيوتن، التوازن الكيميائي، والأحماض والأسس." }
+            ]
+          },
+          ARABIC_SUBJECT,
+          PHILOSOPHY_COMMON,
+          HIST_GEO_COMMON,
+          FOREIGN_LANG_COMMON,
+          ISLAMIC_SCI_COMMON
+        ]
+      },
+      "تسيير واقتصاد": {
+        subjects: [
+          {
+            name: "التسيير المحاسبي والمالي", coef: 6,
+            lessons: [
+              { id: "ge_end_year", title: "أعمال نهاية السنة: الإهتلاكات، خسارة القيمة، وتسوية المخزونات والزبائن", summary: "الإهتلاك الخطي والمتناقص، خسارة القيمة للتثبيتات والمخزونات وحسابات الزبائن، وتسوية الأعباء والمنتوجات." },
+              { id: "ge_analysis", title: "إعداد وحليل الكشوف المالية والميزانية الوظيفية وحساب التكاليف", summary: "حساب النتائج حسب الطبيعة والوظيفة، الميزانية الوظيفية، FRN و BFR و TN، والمحاسبة التحليلية." }
+            ]
+          },
+          {
+            name: "الاقتصاد والمناجمنت", coef: 5,
+            lessons: [
+              { id: "ge_econ_mgmt", title: "النقود، التضخم، الميزانية العامة، التجارة الخارجية، والمناجمنت", summary: "السياسة النقدية والمالية، المبادلات الدولية، والقيادة والاتصال والتحفيز في المؤسسة." }
+            ]
+          },
+          {
+            name: "القانون", coef: 2,
+            lessons: [
+              { id: "ge_law_all", title: "العقد، المسؤولية المدنية، الشركات التجارية، وعلاقات العمل", summary: "أركان العقد وشروطه، المسؤولية التقصيرية والعقدية، وقانون العمل وحقوق وواجبات الطرفين." }
+            ]
+          },
+          {
+            name: "الرياضيات", coef: 5,
+            lessons: [
+              { id: "ge_math_all", title: "الدوال العددية، المتتاليات العددية، والاحتمالات", summary: "دراسة الدوال العددية وتطبيقاتها الاقتصادية، المتتاليات، وحساب الاحتمالات." }
+            ]
+          },
+          ARABIC_SUBJECT,
+          PHILOSOPHY_COMMON,
+          HIST_GEO_COMMON,
+          FOREIGN_LANG_COMMON,
+          ISLAMIC_SCI_COMMON
+        ]
+      },
+      "آداب وفلسفة": {
+        subjects: [
+          {
+            name: "الفلسفة", coef: 6,
+            lessons: [
+              { id: "lp_ph_self", title: "إشكاليات الشعور واللاشعور، الأنا والغير، والحرية والمسؤولية", summary: "المواقف الفلسفية والأدلة والأقوال حول الشعور واللاوعي، علاقة الأنا بالغير، والحرية والواجب." },
+              { id: "lp_ph_state", title: "إشكاليات الحق والواجب، العدل واللاحق، والأنظمة السياسية والعدالة", summary: "أساس الحق، طبيعة العدالة الاجتماعية، وأشكال الأنظمة السياسية." }
+            ]
+          },
+          {
+            name: "الأدب العربي", coef: 6,
+            lessons: [
+              { id: "lp_ar_all", title: "شعر المهجر، المنفى، الالتزام، الرمز، والنثر والأدب الجزائري", summary: "تحليل النصوص الأدبية، المدارس الأدبية، البناء الفكري واللغوي، والعروض والتقويم النقدي." }
+            ]
+          },
+          {
+            name: "التاريخ والجغرافيا", coef: 4,
+            lessons: [
+              { id: "lp_hg_all", title: "العلاقات الدولية، الثورة الجزائرية، والتنمية والمبادلات", summary: "الحرب الباردة، الثورة التحريرية، والتنمية والتكتلات الاقتصادية." }
+            ]
+          },
+          {
+            name: "اللغة الفرنسية واللغة الإنجليزية", coef: 3,
+            lessons: [
+              { id: "lp_fl_all", title: "فهم النصوص، القواعد الأساسية، والفقرة المنظمة", summary: "الأزمنة، المبني للمجهول، الروابط المنطقية، وكتابة فقرة منهجية." }
+            ]
+          },
+          {
+            name: "العلوم الإسلامية", coef: 2,
+            lessons: [
+              { id: "lp_isl_all", title: "العقيدة، مصادر التشريع، والقيم والمعاملات", summary: "ملخصات الدروس الأساسية والأدلة الشرعية." }
+            ]
+          }
+        ]
+      },
+      "لغات أجنبية": {
+        subjects: [
+          {
+            name: "اللغة الإنجليزية واللغة الفرنسية", coef: 5,
+            lessons: [
+              { id: "fl_en_prog", title: "الإنجليزية — Ethics in Business, Civilization, Astronomy & Education", summary: "Vocabulary, tenses, passive voice, conditionals, wish/it's time, and essay writing." },
+              { id: "fl_fr_prog", title: "الفرنسية — Textes et débats d'idées, appel et nouvelles", summary: "Connecteurs logiques, discours rapporté, modalisation, et production écrite." }
+            ]
+          },
+          {
+            name: "اللغة الأجنبية الثالثة (إسبانية / ألمانية / إيطالية)", coef: 5,
+            lessons: [
+              { id: "fl_third_lang", title: "الفهم الكتابي، قواعد اللغة، والتعبير الكتابي", summary: "الأزمنة الأساسية، المفردات المنهجية، وبناء فقرة منظمة." }
+            ]
+          },
+          {
+            name: "الأدب العربي والفلسفة", coef: 4,
+            lessons: [
+              { id: "fl_ar_ph", title: "النصوص الأدبية، البلاغة، والمقالات الفلسفية", summary: "تحليل النصوص الأدبية وتطبيق المنهجيات الأساسية للفلسفة." }
+            ]
+          },
+          {
+            name: "التاريخ والجغرافيا", coef: 2,
+            lessons: [
+              { id: "fl_hg_prog", title: "العلاقات الدولية، الثورة الجزائرية، والتنمية", summary: "المفاهيم الأساسية والتواريخ والمصطلحات المقررة." }
+            ]
+          },
+          {
+            name: "العلوم الإسلامية", coef: 2,
+            lessons: [
+              { id: "fl_isl_prog", title: "العقيدة، الفقه، والقيم الإسلامية", summary: "ملخصات الدروس الأساسية والأدلة الشرعية." }
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "bak_fi_jib_state_v3";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      stream: "علوم تجريبية",
+      completed: {},
+      notes: {},
+      grades: {},
+      tasks: ["مراجعة درس في تطبيق باك في جيب", "حل تمرين بكالوريا"],
+      light: false
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toggleTheme() {
+      state.light = !state.light;
+      document.body.classList.toggle("light", state.light);
+      saveState();
+    }
+
+    function updateCountdown() {
+      const target = new Date("2027-06-06T08:00:00");
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("countdown").textContent = `${diff} يوم`;
+    }
+
+    function renderStreams() {
+      const container = document.getElementById("streamsContainer");
+      container.innerHTML = "";
+      Object.keys(STREAMS).forEach(streamName => {
+        const btn = document.createElement("button");
+        btn.className = "stream-btn" + (state.stream === streamName ? " active" : "");
+        btn.textContent = streamName;
+        btn.onclick = () => {
+          state.stream = streamName;
+          saveState();
+          renderApp();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSubjects() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const container = document.getElementById("subjectsContainer");
+      container.innerHTML = "";
+
+      const streamData = STREAMS[state.stream];
+      let totalLessons = 0;
+      let doneLessons = 0;
+
+      streamData.subjects.forEach(subj => {
+        const filteredLessons = subj.lessons.filter(l =>
+          !q || l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q) || subj.name.toLowerCase().includes(q)
+        );
+        if (q && filteredLessons.length === 0) return;
+
+        const subjDone = subj.lessons.filter(l => !!state.completed[l.id]).length;
+        totalLessons += subj.lessons.length;
+        doneLessons += subjDone;
+
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        card.innerHTML = `
+          <div class="subject-head">
+            <div>
+              <strong style="font-size:17px;">${subj.name}</strong>
+              <span class="badge" style="margin-right:8px;">المعامل: ${subj.coef}</span>
+            </div>
+            <div class="muted">المنجز: ${subjDone} / ${subj.lessons.length}</div>
+          </div>
+        `;
+
+        filteredLessons.forEach(lesson => {
+          const checked = !!state.completed[lesson.id];
+          const noteVal = state.notes[lesson.id] || "";
+          const row = document.createElement("div");
+          row.className = "lesson-item";
+          row.innerHTML = `
+            <div class="lesson-left">
+              <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleLesson('${lesson.id}', this.checked)" style="width:auto;" />
+              <span style="${checked ? "text-decoration:line-through;opacity:0.7;" : ""}">${lesson.title}</span>
+            </div>
+            <button class="btn secondary" onclick="toggleSummary('${lesson.id}')">ملخص وملاحظات</button>
+            <div class="summary-box" id="box_${lesson.id}" style="width:100%;">
+              <div><strong>ملخص الدرس:</strong> ${lesson.summary}</div>
+              <div style="margin-top:8px;">
+                <label class="muted">ملاحظاتك الخاصة (باك في جيب):</label>
+                <textarea rows="2" placeholder="اكتب ملاحظتك أو قانوناً مهماً هنا..." oninput="saveNote('${lesson.id}', this.value)">${noteVal}</textarea>
+              </div>
+            </div>
+          `;
+          card.appendChild(row);
+        });
+
+        container.appendChild(card);
+      });
+
+      const pct = totalLessons ? Math.round((doneLessons / totalLessons) * 100) : 0;
+      document.getElementById("overallPercent").textContent = `${pct}%`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+      document.getElementById("lessonsCount").textContent = `${totalLessons} درس`;
+    }
+
+    function toggleLesson(id, isChecked) {
+      state.completed[id] = isChecked;
+      saveState();
+      renderSubjects();
+    }
+
+    function toggleSummary(id) {
+      const box = document.getElementById("box_" + id);
+      if (box) box.classList.toggle("open");
+    }
+
+    function saveNote(id, val) {
+      state.notes[id] = val;
+      saveState();
+    }
+
+    function renderCalculator() {
+      const container = document.getElementById("calcContainer");
+      container.innerHTML = "";
+      const subjects = STREAMS[state.stream].subjects;
+      subjects.forEach((s, idx) => {
+        const key = `${state.stream}_${idx}`;
+        const val = state.grades[key] ?? "";
+        const row = document.createElement("div");
+        row.className = "calc-row";
+        row.innerHTML = `
+          <span>${s.name}</span>
+          <span class="muted">معامل ${s.coef}</span>
+          <input type="number" min="0" max="20" step="0.25" value="${val}" placeholder="نقطة /20" oninput="saveGrade('${key}', this.value)" />
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function saveGrade(key, value) {
+      state.grades[key] = value;
+      saveState();
+    }
+
+    function calculateBacAverage() {
+      const subjects = STREAMS[state.stream].subjects;
+      let sumWeighted = 0;
+      let sumCoef = 0;
+      subjects.forEach((s, idx) => {
+        const key = `${state.stream}_${idx}`;
+        const note = parseFloat(state.grades[key]);
+        if (!isNaN(note)) {
+          sumWeighted += note * s.coef;
+          sumCoef += s.coef;
+        }
+      });
+      const resEl = document.getElementById("calcResult");
+      if (!sumCoef) {
+        resEl.textContent = "أدخل نقطة واحدة على الأقل لحساب المعدل.";
+        return;
+      }
+      const avg = (sumWeighted / sumCoef).toFixed(2);
+      resEl.textContent = `المعدل التقديري للمواد المدخلة: ${avg} / 20`;
+    }
+
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerText() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerText").textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerText();
+        } else {
+          pauseTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = 25 * 60;
+      updateTimerText();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+      state.tasks.forEach((t, i) => {
+        const li = document.createElement("li");
+        li.style.marginBottom = "6px";
+        li.innerHTML = `${t} <button class="btn secondary" style="padding:2px 8px;font-size:11px;" onclick="removeTask(${i})">حذف</button>`;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const val = input.value.trim();
+      if (!val) return;
+      state.tasks.push(val);
+      input.value = "";
+      saveState();
+      renderTasks();
+    }
+
+    function removeTask(index) {
+      state.tasks.splice(index, 1);
+      saveState();
+      renderTasks();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "bak_fi_jib_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderApp() {
+      renderStreams();
+      renderSubjects();
+      renderCalculator();
+      renderTasks();
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    if (state.light) document.body.classList.add("light");
+    updateCountdown();
+    updateTimerText();
+    renderApp();
+  </script>
+</body>
+</html>

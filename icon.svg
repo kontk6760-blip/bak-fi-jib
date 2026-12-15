@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="148" y="132" width="216" height="236" rx="34" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="4"/>
+  <path d="M142 182 L256 128 L370 182 L256 236 Z" fill="url(#gold)"/>
+  <path d="M188 206 V254 C188 276 218 290 256 290 C294 290 324 276 324 254 V206 L256 236 Z" fill="#ffffff"/>
+  <text x="256" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#fde047">باك في جيب</text>
+  <text x="256" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#ffffff">ISSA • YOYO</text>
+</svg>

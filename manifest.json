@@ -1,0 +1,21 @@
+{
+  "name": "باك في جيب",
+  "short_name": "باك في جيب",
+  "description": "تطبيق باك في جيب للبكالوريا لجميع الشعب في كل المواد - إعداد issa / YOYO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
